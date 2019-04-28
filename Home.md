@@ -1,5 +1,3 @@
-# Home
-
 optimus-manager provides a solution for switching between the Intel GPU and the Nvidia GPU on Optimus laptops running Archlinux-based distributions.
 
 ## The problem
