@@ -1,6 +1,6 @@
 optimus-manager provides a solution for switching between the Intel GPU and the Nvidia GPU on Optimus laptops running Archlinux-based distributions.
 
-## The problem
+# The problem
 
 On Windows, the Optimus technology works by dynamically offloading rendering to the Nvidia GPU when running 3D-intensive applications, while the desktop session itself runs on the Intel GPU.
 
@@ -23,7 +23,7 @@ An acceptable middle ground could be to use the third method *on demand* : switc
 
 Unfortunately the X server configuration is set-up in a permanent manner with configuration files, which makes switching a hassle because you have to rewrite those files every time you want to switch GPUs. You also have to restart the X server for those changes to be taken into account.
 
-## How optimus-manager works
+# How optimus-manager works
 
 What optimus-manager does for you is dynamically write the X configuration at boot time, rewrite it every time you need to switch GPUs, and also loads the appropriate kernel modules to make sure your GPUs are properly turned on/off.
 
