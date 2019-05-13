@@ -2,11 +2,11 @@
 
 In case of trouble, check the following logs :
 
-* **optimus-manager** service log : view the log with the command `journalctl -u optimus-manager.service`. Add `-b0` if you want to see the logs for the current boot, `-b-1` for the previous boot, etc.
+* optimus-manager logs inside the folder `/var/log/optimus-manager/`
+
+* **optimus-manager** service log : view the log with the command `journalctl -u optimus-manager.service`. Add `-b0` if you want to see the logs for the current boot, `-b-1` for the previous boot, etc. Add `--no-pager` if you need to copy-paste.
 
 * Display manager service log : `journalctl -u <name>.service` where `<name>` can be `gdm` (for Gnome), `sddm` (for KDE) or `lightdm` (for Xfce).
-
-* GPU switching log at `/var/log/optimus-manager_setup_gpu.log`
 
 * Xorg log at `/var/log/Xorg.xxx.log` or `~/.local/share/xorg/Xorg.xxx.log`.
 
