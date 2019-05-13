@@ -60,11 +60,11 @@ optimus-manager cannot log you out automatically in this case, so you have to ma
 
 #### After trying to switch GPUs, I am stuck with a black screen, or a black screen with a blinking cursor, or a TTY login screen
 
-First, make sure your system is not completely locked up and you can still switch between TTYs with Ctrl+Alt+F1,F2,etc.
+First, make sure your system is not completely locked up and you can still switch between TTYs with Ctrl+Alt+F1,F2,etc. If you cannot, refer to [that question](#when-i-switch-gpus-my-system-completely-locks-up-i-cannot-even-switch-to-a-tty-with-ctrlaltfx).
 
 Try switching back and forth between TTYs, then back to TTY 1 or TTY 7 (for some reason, GDM can fail to auto-restart the X server of the login screen until you have done that). If that does not work, it could mean that the X server failed to restart.
 
-In addition to the optimus-manager logs, you can check the Xorg logs at for more information. Those logs are usually at `/var/log/Xorg.0.log` or `~/.local/share/xorg/Xorg.0.log` (they may have a different number than `0`). If you managed to return to a graphical session, be sure to include the log from the server that failed and not the running one (the logs from the previous attempt end with the `.old` extension).
+To troubleshoot the issue, check logs. In addition to the optimus-manager logs, you can also check the Xorg logs for more information. Those logs are usually at `/var/log/Xorg.0.log` or `~/.local/share/xorg/Xorg.0.log` (they may have a different number than `0`). If you managed to return to a graphical session, be sure to include the log from the server that failed and not the running one (the logs from the previous attempt end with the `.old` extension).
 
 Some fixes you can try :
 - Setting the power switching backend to `bbswitch` in the configuration file (section `[optimus]`, parameter `switching`)
