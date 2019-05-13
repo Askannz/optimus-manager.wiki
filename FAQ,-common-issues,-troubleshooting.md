@@ -32,7 +32,7 @@ This is due to ACPI problems, see the previous question.
 
 #### I do not want optimus-manager to log me out automatically
 
-Set the option `auto_logout` to `no` in the config file (section `[optimus]`). When that option is set, GPu switching takes effect the next time you log out then log in into your session.
+Set the option `auto_logout` to `no` in the config file (section `[optimus]`). When that option is set, GPU switching takes effect the next time you log out then log in into your session.
 
 #### I think my Nvidia GPU stays powered on even in Intel mode (my battery drains too fast)
 
@@ -41,6 +41,8 @@ The default PCI power management does not work for some laptop models. Try switc
 #### When I try to switch GPUs, nothing happens (I am not automatically logged out)
 
 Auto-logging-out is currently only supported for Gnome, KDE Plasma and Xfce. If you use another desktop environment, you have to manually log out of your session for the GPU switch to take effect.
+
+If you use one of those 3 environment and that feature still does not work, consider opening a bug report.
 
 #### My display manager is not SDDM, LightDM nor SDDM
 
@@ -55,8 +57,6 @@ In that case you must manually configure your display manager so that :
 Just like above, you must make sure to run `/usr/bin/prime-offload` (as normal user) just after the X server is started, and `/usr/bin/prime-switch` (as root) after it has stopped.
 
 optimus-manager cannot log you out automatically in this case, so you have to manually log out and restart the server for the GPU switch to take effect.
-
-If you use one of those 3 environment and that feature still does not work, consider opening a bug report.
 
 #### After trying to switch GPUs, I am stuck with a black screen, or a black screen with a blinking cursor, or a TTY login screen
 
