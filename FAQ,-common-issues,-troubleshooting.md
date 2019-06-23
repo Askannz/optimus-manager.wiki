@@ -44,11 +44,11 @@ The default PCI power management does not work for some laptop models. Try switc
 
 Also remember to check `journalctl -k` for errors related to `nouveau` or PCI power management.  
 
-#### When I try to switch GPUs, nothing happens (I am not automatically logged out)
+#### When I try to switch GPUs, I am not automatically logged out
 
-Auto-logging-out is currently only supported for Gnome, KDE Plasma and Xfce. If you use another desktop environment, you have to manually log out of your session for the GPU switch to take effect.
+Auto-logging-out is currently only supported for Gnome, KDE Plasma, Xfce, Deepin and i3. If you use another desktop environment, you have to manually log out of your session for the GPU switch to take effect.
 
-If you use one of those 3 environment and that feature still does not work, consider opening a bug report.
+If you use one of those environments and that feature still does not work, consider opening a bug report.
 
 #### My display manager is not SDDM, LightDM nor SDDM
 
