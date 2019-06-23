@@ -18,7 +18,11 @@ The Arch wiki can also be a great resource for troubleshooting. Check the follow
 
 #### Help, optimus-manager is preventing my system from booting, therefore I can't disable it
 
-Edit your bootloader entry at boot time and add the parameter `systemd.unit=multi-user.target` to the kernel command line. This will boot you in a TTY, where you can log in and remove the optimus-manager package. Then please open a GitHub issue about that problem.
+Edit your bootloader entry at boot time and add the parameter `systemd.mask=optimus-manager.service` to the kernel command line. This will allow you to boot normally but with optimus-manager disabled.
+
+Alternatively, you can also use `systemd.unit=multi-user.target`. This will boot you in a TTY, where you can log in and remove the optimus-manager package.
+
+Also, please consider opening a GitHub issue about the problem.
 
 #### How can I check which GPU my X session is running on ?
 
