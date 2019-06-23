@@ -36,7 +36,9 @@ Set the option `auto_logout` to `no` in the config file (section `[optimus]`). W
 
 #### I think my Nvidia GPU stays powered on even in Intel mode (my battery drains too fast)
 
-The default PCI power management does not work for some laptop models. Try switching the power switching backend to `bbswitch` (option `switching`, Section `[optimus]`). You can also check `journalctl -k` for errors related to `nouveau` or PCI power management.  
+The default PCI power management does not work for some laptop models. Try switching the power switching backend to `bbswitch` (option `switching`, Section `[optimus]`). Note that it might cause system lockups on some laptop models, refer to the related FAQ item above.
+
+Also remember to check `journalctl -k` for errors related to `nouveau` or PCI power management.  
 
 #### When I try to switch GPUs, nothing happens (I am not automatically logged out)
 
