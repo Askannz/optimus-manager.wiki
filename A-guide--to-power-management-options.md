@@ -1,5 +1,3 @@
-⚠️ This is a WIP page for the upcoming v1.2 release. Please ignore it for now.
-
 # A guide  to power management options in optimus-manager
 
 The whole point of the Optimus technology in laptops is that your Nvidia GPU can be turned off when you are not using it, resulting in significant power savings. optimus-manager supports several ways to control the power state of the Nvidia GPU, however since v1.2 **they are all disabled by default**. The reason for this choice is that pretty much every laptop model model requires a specific method, and using the wrong one can lead to complete system lockups, weird driver issues, or unexpected reboots.
