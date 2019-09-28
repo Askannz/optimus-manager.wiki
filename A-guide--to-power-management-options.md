@@ -30,6 +30,8 @@ In their 435.17 driver, Nvidia have allowed their kernel module to handle power 
 
 Once you are set up, just leave optimus-manager's own power management options disabled and switch between `hybrid` and `nvidia` modes as you need (`intel` mode is pointless in this case). If your version of the X server supports it, you will be able to use dynamic render offloading to your Nvidia card in `hybrid` mode, without needing a session logout/login. The `nvidia` mode is still useful if you need your external video outputs, though.
 
+optimus-manager might still print a warning about using default power management options (it has no way of detecting that it's actually handled by the driver), but you can safely ignore it.
+
 
 ## Configuration 2 : PCI power control
 
