@@ -54,7 +54,7 @@ Also remember to check `journalctl -k` for errors related to `nouveau` or PCI po
 
 #### When I try to switch GPUs, I am not automatically logged out
 
-Auto-logging-out is currently only supported for Gnome, KDE Plasma, Xfce, Deepin and i3. If you use another desktop environment, you have to manually log out of your session for the GPU switch to take effect.
+Auto-logging-out is supported for the following desktop environments and window managers: Gnome, KDE Plasma, Xfce, Deepin, i3, Openbox, AwesomeWM, and bspwm. If you use another one, you have to manually log out of your session for the GPU switch to take effect.
 
 If you use one of those environments and that feature still does not work, consider opening a bug report.
 
@@ -69,8 +69,6 @@ In that case you must manually configure your display manager so that :
 #### I do not use a display manager (I use startx or xinit)
 
 Just like above, you must make sure to run `/usr/bin/prime-offload` (as normal user) just after the X server is started, and `/usr/bin/prime-switch` (as root) after it has stopped.
-
-optimus-manager cannot log you out automatically in this case, so you have to manually log out and restart the server for the GPU switch to take effect.
 
 #### After trying to switch GPUs, I am stuck with a black screen, or a black screen with a blinking cursor, or a TTY login screen
 
