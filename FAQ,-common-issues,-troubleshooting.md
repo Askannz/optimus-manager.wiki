@@ -42,6 +42,10 @@ This is due to ACPI problems, see the previous question.
 
 Set the option `auto_logout` to `no` in the config file (section `[optimus]`). When that option is set, GPU switching takes effect the next time you log out then log in into your session.
 
+#### My Vulkan applications/Steam Play/DXVK games do not work in Nvidia mode
+
+If you have Vulkan drivers installed for both your Intel and Nvidia GPUs, it can happen that applications try to use the Intel GPU even though your desktop is switched to the Nvidia one. This causes a crash since the Intel GPU is not actually available. To work around this, set the environment variable `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json` before starting your application.
+
 #### I think my Nvidia GPU stays powered on even in Intel mode (my battery drains too fast)
 
 The default PCI power management does not work for some laptop models. Try switching the power switching backend to `bbswitch` (option `switching`, Section `[optimus]`). Note that it might cause system lockups on some laptop models, refer to the related FAQ item above.
