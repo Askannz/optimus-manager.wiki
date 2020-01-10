@@ -99,6 +99,10 @@ It seems that Prime is not properly configured. Please open a GitHub issue with 
 Yes, as long as you run them while you are in Nvidia mode. In fact, optimus-manager enables the "Coolbits" option by default so that overclocking options are unlocked.
 However, it's important that you do not use any option that could write a new configuration file to `/etc/X11/xorg.conf` or into the folder `/etc/X11/xorg.conf.d/`. In particular, do not use the `Save to X Configuration file` button in the Nvidia control panel.
 
+#### Overclocking and fan control stay locked in hybrid mode, even though Coolbits are set
+
+This is a known limitation of hybrid mode, for now. You need to use Nvidia mode to set those parameters.
+
 #### Could this tool work on distributions other than Archlinux or its derivatives ?
 
 It is unecessary on Ubuntu-based distributions (such as Ubuntu itself, PopOS, Mint...) because Canonical has developed their own solution called **nvidia-prime** (which optimus-manager borrows heavily from).
