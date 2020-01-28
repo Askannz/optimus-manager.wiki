@@ -28,9 +28,13 @@ Once you've found a working configuration, write it down in `/etc/optimus-manage
 
 In their 435.17 driver, Nvidia have allowed their kernel module to handle power switching by itself and completely turn off the GPU when not in use. To use this feature (assuming compatible hardware and driver version), you need to perform some manual setups steps that optimus-manager does not do on its own (yet). Check out [this guide](http://download.nvidia.com/XFree86/Linux-x86_64/435.17/README/dynamicpowermanagement.html) from Nvidia for instructions.
 
-Once you are set up, just leave optimus-manager's own power management options disabled and switch between `hybrid` and `nvidia` modes as you need (`intel` mode is pointless in this case). If your version of the X server supports it, you will be able to use dynamic render offloading to your Nvidia card in `hybrid` mode, without needing a session logout/login. The `nvidia` mode is still useful if you need your external video outputs, though.
+Once you are set up, just leave optimus-manager's own power management options disabled and switch between `hybrid` and `nvidia` modes as you need (`intel` mode is pointless in this case).
 
-optimus-manager might still print a warning about using default power management options (it has no way of detecting that it's actually handled by the driver), but you can safely ignore it.
+`hybrid` lets you to use your GPU on-demand and save power (see the dedicated [Wiki page](https://github.com/Askannz/optimus-manager/wiki/Nvidia-GPU-offloading-for-%22hybrid%22-mode)). This mode is also available with the other power management configurations, but is most useful here since the GPU can be completely turned off when idle.
+
+However, you may still want to use the `nvidia` mode if you need your external video outputs.
+
+Note that in this configuration, optimus-manager might still print the warning about using default power management options (it has no way of detecting that it's actually handled by the driver), but you can safely ignore it.
 
 
 ## Configuration 2 : PCI power control
