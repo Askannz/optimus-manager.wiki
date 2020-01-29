@@ -6,11 +6,11 @@ In practice for Optimus laptop users, it means you can have your desktop running
 
 You need a recent version of the Nvidia driver and the X server package. The versions currently in the stable repositories of Archlinux and Manjaro should work.
 
-To check if offloading is available, switch to `hybrid` mode with optimus-manager and run `xrandr --listproviders`. If must line ending with `name:NVIDIA-0` (maybe with a different number).
+To check if offloading is available, switch to `hybrid` mode with optimus-manager and run `xrandr --listproviders`. You must see a line ending with `name:NVIDIA-0` (maybe with a different number).
 
 # Caveats
 
-The first major limitation of the GPU offloading method is that the `nvidia` kernel module has to be running when the X server starts, and cannot be unloaded afterwards. Which means **the GPU will keep consuming power**, even if you are not running any application on it. The power draw is relatively low since the card automatically downclocks itself, but still much higher than with other power management options like bbswitch (when they work). It _will_ impact your battery life.
+The first major limitation of the GPU offloading method is that the `nvidia` kernel module has to be running when the X server starts, and cannot be unloaded afterwards. Which means **the GPU will keep consuming power**, even if you are not running any application on it. The power draw is relatively low since the card automatically downclocks itself, but still much higher than `intel` mode with power management options like bbswitch (when they work). It _will_ impact your battery life.
 
 **There is an exception to this:** is if your system is recent enough, there is a chance that it may support  advanced power management from inside the Nvidia driver, allowing it to be fully turned off when not in use. Check out the [power management wiki](https://github.com/Askannz/optimus-manager/wiki/A-guide--to-power-management-options#configuration-1--built-in-power-management-inside-the-nvidia-driver) for more details. But beware that this is still an experimental feature.
 
