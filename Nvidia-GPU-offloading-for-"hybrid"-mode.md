@@ -6,7 +6,7 @@ In practice for Optimus laptop users, it means you can have your desktop running
 
 You need a recent version of the Nvidia driver and the X server package. The versions currently in the stable repositories of Archlinux and Manjaro should work.
 
-To check if offloading is available, switch to `hybrid` mode with optimus-manager and run `xrandr --listproviders`. You must see a line ending with `name:NVIDIA-0` (maybe with a different number).
+To check if offloading is available, switch to `hybrid` mode with optimus-manager and run `xrandr --listproviders`. You must see a line ending with `name:NVIDIA-G0` (maybe with a different number).
 
 # Caveats
 
