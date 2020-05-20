@@ -38,7 +38,7 @@ Here is what you should see (notice the Nvidia overlay):
 
 To have Steam launch a game on the Nvidia GPU, set its launch options to
 ```
-_NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME="nvidia" __VK_LAYER_NV_optimus="NVIDIA_only" %command%
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME="nvidia" __VK_LAYER_NV_optimus="NVIDIA_only" %command%
 ```
 If you already had launch options for this game, you can add them back after `%command%`.
 
