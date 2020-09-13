@@ -10,15 +10,17 @@ To check if offloading is available, switch to `hybrid` mode with optimus-manage
 
 # Caveats
 
-The first major limitation of the GPU offloading method is that the `nvidia` kernel module has to be running when the X server starts, and cannot be unloaded afterwards. Which means **the GPU will keep consuming power**, even if you are not running any application on it. The power draw is relatively low since the card automatically downclocks itself, but still much higher than `intel` mode with power management options like bbswitch (when they work). It _will_ impact your battery life.
+One major limitation of the GPU offloading method is that the `nvidia` kernel module has to be running when the X server starts, and cannot be unloaded afterwards. Which means that the usual power-off method such as `bbswitch` cannot be used, and **the GPU will keep consuming power**, even if you are not running any application on it. The power draw is relatively low since the card automatically downclocks itself, but still much higher than `intel` mode with power management options like bbswitch (when they work). It _will_ impact your battery life.
 
 **There is an exception to this:** is if your system is recent enough, there is a chance that it may support  advanced power management from inside the Nvidia driver, allowing it to be fully turned off when not in use. Check out the [power management wiki](https://github.com/Askannz/optimus-manager/wiki/A-guide--to-power-management-options#configuration-1--built-in-power-management-inside-the-nvidia-driver) for more details. But beware that this is still an experimental feature.
 
-The second limitation is that external video outputs that are connected to the Nvidia card will not work in `hybrid` mode. For those, the `nvidia` mode can still be useful.
+It used to be that external video outputs wired to the Nvidia card would not work in `hybrid` mode, but this feature was added in driver version 450.51.
 
 # Setup
 
 Unlike Windows, GPU-intensive applications are not automatically sent to the more powerful card. You need to set three environment variables: `__NV_PRIME_RENDER_OFFLOAD=1`, `__GLX_VENDOR_LIBRARY_NAME="nvidia"` and `__VK_LAYER_NV_optimus="NVIDIA_only"`. Any OpenGL or Vulkan application running with those variables will be offloaded to the Nvidia GPU. See the [official Nvidia documentation](http://download.nvidia.com/XFree86/Linux-x86_64/435.17/README/primerenderoffload.html) for more details.
+
+Alternatively, you can install the package `nvidia-prime` and use the launcher `prime-run`, which sets those variables for you.
 
 ## For applications running from command line
 
@@ -26,6 +28,12 @@ Here is an example with the test application `glxgears` from the package `mesa-d
 
 ```
 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME="nvidia" __VK_LAYER_NV_optimus="NVIDIA_only" __GL_SHOW_GRAPHICS_OSD=1 glxgears
+```
+
+Or alternatively with `nvidia-prime` :
+
+```
+__GL_SHOW_GRAPHICS_OSD=1 prime-run glxgears
 ```
 
 The variable `__GL_SHOW_GRAPHICS_OSD=1` is not required for offloading but displays an FPS overlay specific to Nvidia. If you see it, it means `glxgears` is running on the Nvidia GPU.
@@ -40,9 +48,14 @@ To have Steam launch a game on the Nvidia GPU, set its launch options to
 ```
 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME="nvidia" __VK_LAYER_NV_optimus="NVIDIA_only" %command%
 ```
+or
+```
+prime-run %command%
+```
+
 If you already had launch options for this game, you can add them back after `%command%`.
 
-Another option is to launch Steam itself with those environment variables. In this case, every game will run on the Nvidia GPU.
+Another option is to offload Steam itself to the GPU. In this case, every game you launch from Steam will run on the Nvidia GPU.
 
 ## For Lutris
 
