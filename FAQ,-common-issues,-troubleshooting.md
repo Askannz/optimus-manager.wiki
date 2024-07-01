@@ -101,7 +101,7 @@ However, it's important that you do not use any option that could write a new co
 
 #### Overclocking and fan control stay locked in hybrid mode, even though Coolbits are set
 
-This is a known limitation of hybrid mode, for now. You need to use Nvidia mode to set those parameters.
+This is a known limitation of hybrid mode, for now. You need to use Nvidia mode to set those parameters or, depending on the Login manager being used, add the `needs_root_rights = yes` line to the file `/etc/X11/Xwrapper.config` as explained in [this case](https://github.com/Askannz/optimus-manager/issues/431)
 
 #### Could this tool work on distributions other than Archlinux or its derivatives ?
 
