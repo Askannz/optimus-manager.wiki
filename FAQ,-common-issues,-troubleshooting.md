@@ -103,6 +103,8 @@ However, it's important that you do not use any option that could write a new co
 
 This is a known limitation of hybrid mode, for now. You need to use Nvidia mode to set those parameters or, depending on the Login manager being used, add the `needs_root_rights = yes` line to the file `/etc/X11/Xwrapper.config` as explained in [this case](https://github.com/Askannz/optimus-manager/issues/431)
 
+Also, please take a look at the following [case](https://github.com/Askannz/optimus-manager/issues/406) for setting static Nvidia GPU clocks via coolbits and X (pre-Turing GPUs), and manipulaing `/etc/optimus-manager/xorg/nvidia-mode/nvidia-gpu.conf` for such feature.
+
 #### Could this tool work on distributions other than Archlinux or its derivatives ?
 
 It is unecessary on Ubuntu-based distributions (such as Ubuntu itself, PopOS, Mint...) because Canonical has developed their own solution called **nvidia-prime** (which optimus-manager borrows heavily from).
